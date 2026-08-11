@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="AdminKit">
+	<meta name="keywords" content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+	<!-- Web 3 -->
+    <script src="./js/web3.min.js"></script>
+	<!-- Sweet Alert -->
+	<link href="css/sweetalert/sweetalert.css" rel="stylesheet">
+	<!-- Datatables CSS -->
+	<link href="css/data-table/buttons.bootstrap.min.css" rel="stylesheet" />
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="img/icons/icon-48x48.png" />
+
+	<link rel="canonical" href="https://demo-basic.adminkit.io/" />
+
+	<title>Users</title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+	<!-- <link href="./css/bootstrap-icons.css" type="text/css" > -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+	<script>
+		 // let data1 = window.localStorage.getItem('loggeduser');
+        // let data2 = window.localStorage.getItem('loggeduserid');
+        //      
+        // if (data1!="Admin"){
+        //     window.location.href = "admdashboard.html";;
+        // }
+        
+        function validate(){
+            if (document.getElementById("inpAlias").value == ""){
+                swal({
+                    position: "top-end",
+                    type: "warning",
+                    title: "",
+                    text: "Saving failed. Fill in the empty user name field",
+                    showConfirmButton: false,
+                    timer: 3500
+                })
+				return false;
+			}
+            if (document.getElementById("inpEmail").value == ""){
+                swal({
+                    position: "top-end",
+                    type: "warning",
+                    title: "",
+                    text: "Saving failed. Fill in the empty email field",
+                    showConfirmButton: false,
+                    timer: 3500
+                })
+				return false;
+			}
+
+            var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+            if(document.getElementById("inpEmail").value.match(mailformat)){}else{
+                swal({
+                    position: "top-end",
+                    type: "warning",
+                    title: "",
+                    text: "Proceeding failed. You entered an invalid email address",
+                    showConfirmButton: false,
+                    timer: 3500
+                })
+                return false;
+            }
+
+            if (document.getElementById("inpRyts").value == ""){
+                swal({
+                    position: "top-end",
+                    type: "warning",
+                    title: "",
+                    text: "Saving failed. Fill in the empty rights field",
+                    showConfirmButton: false,
+                    timer: 3500
+                })
+				return false;
+			}
+            
+            if (document.getElementById("inpChang").value == ""){
+                swal({
+                    position: "top-end",
+                    type: "warning",
+                    title: "",
+                    text: "Saving failed. Fill in the empty password change field",
+                    showConfirmButton: false,
+                    timer: 3500
+                })
+				return false;
+			}
+
+            if (document.getElementById("inpPswd").value !== document.getElementById("inpCnPswd").value){
+                swal({
+                    position: "top-end",
+                    type: "warning",
+                    title: "",
+                    text: "Saving failed. Password is not correctly confirmed",
+                    showConfirmButton: false,
+                    timer: 3500
+                })
+				return false;
+			}
+            
+            document.getElementsByClassName("send")[0].click();
+        }
+
+        //Lgout
+        function logout(){
+			window.localStorage.removeItem('loggeduser');
+            window.localStorage.removeItem('loggeduserid');
+            window.localStorage.clear();
+			window.location.href="index.html"
+		}
+
+        function announce(){
+
+            swal({
+                title: "",
+                text: document.getElementById("notice").value,
+                type: "success",
+                showCancelButton: false,
+                confirmButtonColor: '#3CB371',
+                confirmButtonText: 'Ok',
+                cancelButtonText: "No, cancel it!",
+                closeOnConfirm: false,
+                closeOnCancel: false
+                },
+                function(isConfirm){
+                if (isConfirm){
+                    location.reload();
+                    } else {
+                        swal.close();
+                    }
+                }
+            );
+        }
+
+        function view(){
+
+            var td = event.target.parentNode;
+            tr = td.parentNode;
+            //tr = tr.parentNode;
+            document.myForm.inpID.value= $(tr).find('td:eq(0)').text();
+            document.myForm.inpAlias.value= $(tr).find('td:eq(1)').text();
+            document.myForm.inpEmail.value= $(tr).find('td:eq(2)').text();
+            document.myForm.inpRyts.value= $(tr).find('td:eq(3)').text();
+            document.myForm.inpChang.value= $(tr).find('td:eq(4)').text();
+            document.myForm.inpPswd.value= $(tr).find('td:eq(5)').text();
+            document.myForm.inpCnPswd.value= $(tr).find('td:eq(5)').text();
+            
+            document.myForm.inpFrmStat.value="Update";
+            document.myForm.svbtn.innerHTML="Update";
+            document.getElementById("shwfrm").click();
+        }
+	</script>
+	
+</head>
+
+<body>
+	<div class="wrapper">
+		<!-- Sidebar -->
+		<nav id="sidebar" class="sidebar js-sidebar">
+			<div class="sidebar-content js-simplebar">
+				
+				<a class="sidebar-brand" href="index.html">
+          			<span class="align-middle">SBECMS</span>
+        		</a>
+
+				<ul class="sidebar-nav">
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="admdashboard.html">
+              				<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Dashboard</span>
+            			</a>
+					</li>
+
+					<li class="sidebar-header">
+						Outlets
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="supermarkets.html">
+              				<i class="align-middle" data-feather="corner-up-right"></i> <span class="align-middle">Supermarkets</span>
+            			</a>
+					</li>
+
+					<li class="sidebar-header">
+						Super Admin
+					</li>
+
+					<li class="sidebar-item active">
+						<a class="sidebar-link" href="users.html">
+              				<i class="align-middle" data-feather="user-plus"></i> <span class="align-middle">Users</span>
+            			</a>
+					</li>
+
+					<li class="sidebar-item">
+						<a class="sidebar-link" href="adminhistory.html">
+              				<i class="align-middle" data-feather="activity"></i> <span class="align-middle">Transection History</span>
+           	 			</a>
+					</li>
+
+				</ul>
+	
+			</div>
+		</nav>
+		<!-- End Sidebar -->
+		<div class="main">
+
+			<nav class="navbar navbar-expand navbar-light navbar-bg">
+				
+				<a class="sidebar-toggle js-sidebar-toggle">
+          			<i class="hamburger align-self-center"></i>
+        		</a>
+
+				<div class="navbar-collapse collapse">
+					<ul class="navbar-nav navbar-align">
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle d-none d-sm-inline-block" href="#" data-bs-toggle="dropdown">
+                 				<span class="text-dark">Logged User</span>
+              				</a>
+							<div class="dropdown-menu dropdown-menu-end">
+								<a class="dropdown-item" href="pages-profile.html"><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" onclick="logout()" href="#">Log out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+			</nav>
+
+			<main class="content">
+				
+				<form name="myForm" onSubmit="App.formSubmitted(); return false;" class="container-fluid p-0" method="POST" autocomplete="off">
+					<div class="row">
+						<h1 class="h3 mb-3"><strong>Supermarket Blockchain-enabled Change Management </strong> - Users</h1>
+					</div>
+					<div id="frm">
+						<input type="text" id="inpID" hidden>
+						<input type="text" id="inpFrmStat" value="Save" hidden>
+						<input type="text" id="notice" hidden>
+						<input type="hidden" id="btnalert" value="Announce" onclick="announce()" class="btn btn-outline-success mt-4 form-control">
+						<div class="row mt-4">
+							<div class="col-lg-6">
+								<div class="form-floating mb-3">
+									<input type="text" class="form-control name-valid" maxlength="50" id="inpAlias" >
+									<label for="inpAlias">Name</label>
+								</div>
+								<div class="form-floating mb-3">
+									<input type="email" class="form-control mail-valid" maxlength="100" id="inpEmail" >
+									<label for="inpEmail">Email</label>
+								</div>
+								<div class="form-floating mb-3">
+									<select class="form-select" id="inpRyts" >
+										<option value=""></option>
+										<option value="Super Admin">Super Admin</option>
+										<option value="Reports Viewer">Reports Viewer</option>
+									</select>
+									<label for="inpRyts">Access Level</label>
+								</div>
+							</div>
+							<div class="col-lg-6">
+								<div class="form-floating mb-3">
+									<input type="password" class="form-control" maxlength="20" id="inpPswd" >
+									<label for="inpPswd">Passcode</label>
+								</div>
+								<div class="form-floating mb-3">
+									<input type="password" class="form-control"  maxlength="20" id="inpCnPswd" >
+									<label for="inpCnPswd">Confirm Passcode</label>
+								</div>
+								<div class="form-floating mb-3">
+									<select class="form-select" id="inpChang" >
+										<option value=""></option>
+										<option value="Yes">Yes</option>
+										<option value="No">No</option>
+									</select>
+									<label for="inpChang">Change Pin On Next Login</label>
+								</div>
+							</div>
+						</div>
+						<div class="row mt-4">
+							<div class="col-lg-6">
+								
+							</div>
+							<div class="col-lg-3">
+								<button style="height:50px;" type="button" onclick="this.form.reset()" class="btn btn-info form-control">Clear</button>
+							</div>
+							<div class="col-lg-3">
+								<button style="height:50px;" type="button" onclick="validate()" class="btn btn-info form-control">Save</button>
+								<input type="submit" class="send" name="btnSave" hidden>
+							</div>
+						</div>
+					</div>
+					<div class="row mt-4" id="tbl">
+						<div class="col-lg-12">
+							<table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+								<thead>
+								   <tr style="background-color:rgb(225,225,225);margin-top:10px;font-weight:bold;">
+										<th>id</th>
+										<th>Full Name</th>
+										<th>Email</th>
+										<th>Access Level</th>
+										<th>Change Password</th>
+										<th>Password</th>
+										<th>Edit</th>
+										<th>Delete</th>
+										
+									</tr>
+								</thead>
+								<tbody>
+								
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</form>
+			</main>
+
+			<footer class="footer">
+				<div class="container-fluid">
+					<div class="row text-muted">
+						<div class="col-6 text-start">
+							<p class="mb-0">
+								<strong>Copyrights</strong></a>&copy;2023
+							</p>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline">
+								<li class="list-inline-item">
+									<a class="text-muted" href="#" target="_blank">Support</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" href="#" target="_blank">Help Center</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" href="#" target="_blank">Privacy</a>
+								</li>
+								<li class="list-inline-item">
+									<a class="text-muted" href="#" target="_blank">Terms</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+	<!-- jquery vendor -->
+    <script src="js/jquery.min.js"></script>
+	<!-- web3 js -->
+    <script src="vendor/truffle-contract/dist/truffle-contract.js"></script>
+    <script src="js/blockchain/users.js"></script>
+	<!-- sweet alert -->
+    <script src="js/sweetalert/sweetalert.min.js"></script>
+	 <!-- Data Tables -->
+	 <script src="js/data-table/datatables.min.js"></script>
+	 <script src="js/data-table/dataTables.buttons.min.js"></script>
+	 <script src="js/data-table/buttons.flash.min.js"></script>
+	 <script src="js/data-table/jszip.min.js"></script>
+	 <script src="js/data-table/pdfmake.min.js"></script>
+	 <script src="js/data-table/vfs_fonts.js"></script>
+	 <script src="js/data-table/buttons.html5.min.js"></script>
+	 <script src="js/data-table/buttons.print.min.js"></script>
+	 <script src="js/data-table/datatables-init.js"></script>
+	<script src="js/app.js"></script>
+	<script>
+        $(document).ready(function() {
+           
+            $('.name-valid').on('keypress', function(e) {
+				var regex = new RegExp("^[a-zA-Z ']*$");
+				var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+				if (regex.test(str)) {
+					return true;
+				}
+				e.preventDefault();
+                swal({
+                    position: "top-end",
+                    type: "error",
+                    title: "",
+                    text: "Input error. Name field accept letters only",
+                    showConfirmButton: false,
+                    timer: 4000
+                })
+				return false;
+			});
+
+            $('.mail-valid').on('keypress', function(e) {
+                var regex = new RegExp("^[a-zA-Z0-9@.]*$");
+                var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+                if (regex.test(str)) {
+                    return true;
+                }
+                e.preventDefault();
+                swal({
+                    position: "top-end",
+                    type: "error",
+                    title: "",
+                    text: "Input error. Email field accept letters and numbers only.",
+                    showConfirmButton: false,
+                    timer: 4000
+                })
+                return false;
+            });
+
+            // const typ = localStorage.getItem('typ');
+            // console.log(typ)
+            // const msg = localStorage.getItem('msg');
+            // if (typ != ""){
+            //     swal({
+            //         position: "top-end",
+            //         type: typ,
+            //         title: "",
+            //         text: msg,
+            //         showConfirmButton: false,
+            //         timer: 3500
+            //     }) 
+            //     localStorage.removeItem('typ');
+            //     localStorage.removeItem('msg');
+            //     //localStorage.clear();
+            // }
+
+            $('#bootstrap-data-table-export').on('draw.dt', function(e) {
+                $('th:nth-child(6)').hide();
+                $('td:nth-child(6)').hide();
+
+                $('th:nth-child(8)').hide();
+                $('td:nth-child(8)').hide();
+
+            });
+      
+        })
+    </script>
+</body>
+
+</html>
